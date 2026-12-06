@@ -335,7 +335,14 @@ h2{font-size:22px}
 .btn-submit:disabled{opacity:.4;cursor:not-allowed}
 .form-status{font-size:13px;min-height:18px;color:var(--brown)}
 .form-status.error{color:#c0392b}
-.form-status.success{color:#27643a}
+.form-status.success{
+  color:#1a4d2e;
+  background:#d6f0e0;
+  border:1px solid #a8d8b9;
+  border-radius:8px;
+  padding:8px 14px;
+  font-weight:600;
+}
 
 .guestbook-list-head{
   display:flex;align-items:center;justify-content:space-between;
@@ -749,7 +756,8 @@ footer a:hover{color:var(--brown)}
           counter.textContent = '0 / 100';
           nickError.textContent = '';
           msgError.textContent  = '';
-          setStatus('success', '메시지가 등록됐습니다.');
+          setStatus('success', '남겼어요! 🎉');
+          setTimeout(function () { setStatus('', ''); }, 3000);
 
           // 목록이 비어있는 상태면 비어있다는 안내 제거
           const empty = listEl.querySelector('.guestbook-empty');
